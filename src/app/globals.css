@@ -1,13 +1,15 @@
-@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700&f[]=satoshi@500,700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ===================== FONTS ===================== */
+/* Cabinet Grotesk + Satoshi loaded in layout.tsx <head> */
+
+/* ===================== CSS VARIABLES ===================== */
 :root {
   --primary: #FFE17C;
   --black: #000000;
-  --white: #FFFFFF;
+  --white: #ffffff;
   --purple: #5B30F6;
   --pink: #FF6FD8;
   --green: #1A9E3F;
@@ -16,34 +18,46 @@
   --sage: #B7C6C2;
 }
 
-body {
-  font-family: 'Satoshi', sans-serif;
-  background-color: var(--white);
-  color: var(--black);
+/* ===================== BASE ===================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
   overflow-x: hidden;
+  background: #ffffff;
+  color: #000000;
+  font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Cabinet Grotesk', sans-serif;
+/* ===================== TYPOGRAPHY ===================== */
+.font-display {
+  font-family: 'Cabinet Grotesk', 'Satoshi', sans-serif;
   font-weight: 800;
-  text-transform: uppercase;
 }
 
-/* Brutal Utilities */
+h1, h2, h3 {
+  font-family: 'Cabinet Grotesk', 'Satoshi', sans-serif;
+  font-weight: 800;
+}
+
+/* ===================== BRUTAL BORDERS & SHADOWS ===================== */
 .brutal-border {
-  border: 2.5px solid #000;
+  border: 2.5px solid #000000;
 }
 
 .brutal-shadow {
-  box-shadow: 4px 4px 0px #000;
+  box-shadow: 4px 4px 0px #000000;
 }
 
 .brutal-shadow-lg {
-  box-shadow: 6px 6px 0px #000;
+  box-shadow: 6px 6px 0px #000000;
 }
 
 .brutal-shadow-xl {
-  box-shadow: 10px 10px 0px #000;
+  box-shadow: 10px 10px 0px #000000;
 }
 
 .brutal-shadow-yellow {
@@ -51,91 +65,149 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .brutal-shadow-white {
-  box-shadow: 6px 6px 0px #FFFFFF;
+  box-shadow: 6px 6px 0px #ffffff;
 }
 
-/* Background Patterns */
+/* ===================== BACKGROUND PATTERNS ===================== */
 .grid-bg {
-  background-image: linear-gradient(rgba(0,0,0,0.07) 1px, transparent 1px), 
-                    linear-gradient(90deg, rgba(0,0,0,0.07) 1px, transparent 1px);
+  background-image:
+    linear-gradient(rgba(0,0,0,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.07) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
 .grid-bg-colored {
-  background-image: linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), 
-                    linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px);
+  background-image:
+    linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
 .diagonal-bg {
-  background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.05) 10px, rgba(255,255,255,0.05) 20px);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255,255,255,0.05) 10px,
+    rgba(255,255,255,0.05) 20px
+  );
 }
 
-/* Buttons */
+/* ===================== BUTTONS ===================== */
 .btn-primary {
-  background-color: var(--primary);
-  border: 2.5px solid var(--black);
-  box-shadow: 4px 4px 0px var(--black);
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #FFE17C;
+  color: #000000;
+  border: 2.5px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+  border-radius: 999px;
+  padding: 12px 28px;
   font-family: 'Cabinet Grotesk', sans-serif;
   font-weight: 700;
-  border-radius: 999px;
-  padding: 0.5rem 1.5rem;
-  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .btn-primary:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px var(--black);
+  transform: translateY(-3px);
+  box-shadow: 6px 8px 0px #000000;
 }
 
 .btn-secondary {
-  background-color: var(--white);
-  border: 2.5px solid var(--black);
-  box-shadow: 4px 4px 0px var(--black);
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #000000;
+  border: 2.5px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+  border-radius: 999px;
+  padding: 12px 28px;
   font-family: 'Cabinet Grotesk', sans-serif;
   font-weight: 700;
-  border-radius: 999px;
-  padding: 0.5rem 1.5rem;
-  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .btn-secondary:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px var(--black);
+  transform: translateY(-3px);
+  box-shadow: 6px 8px 0px #000000;
 }
 
+/* ===================== TAGS / PILLS ===================== */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border: 1.5px solid #000000;
+  border-radius: 999px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: #ffffff;
+  color: #000000;
+  white-space: nowrap;
+}
+
+/* ===================== SECTION LABEL ===================== */
 .section-label {
   display: inline-block;
-  background-color: var(--primary);
-  color: var(--black);
-  padding: 0.25rem 0.75rem;
+  background: #FFE17C;
+  border: 2px solid #000000;
   border-radius: 999px;
-  font-size: 0.75rem;
+  padding: 4px 16px;
+  font-family: 'Cabinet Grotesk', sans-serif;
   font-weight: 700;
+  font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  border: 1.5px solid var(--black);
 }
 
-/* Marquee */
-.marquee-container {
-  overflow: hidden;
-  white-space: nowrap;
-  width: 100%;
-}
-
-.marquee-track {
-  display: inline-block;
-  animation: marquee 30s linear infinite;
-}
-
-@keyframes marquee {
+/* ===================== MARQUEE ===================== */
+@keyframes marquee-left {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
 
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.marquee-container {
+  overflow: hidden;
+  width: 100%;
+  border-top: 2.5px solid #000000;
+  border-bottom: 2.5px solid #000000;
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 30s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 30s linear infinite;
+}
+
+/* ===================== ROTATE UTILS ===================== */
 .rotate-neg {
   transform: rotate(-8deg);
 }
@@ -144,11 +216,43 @@ h1, h2, h3, h4, h5, h6 {
   transform: rotate(8deg);
 }
 
+/* ===================== SPIN BADGE ===================== */
 @keyframes spin-slow {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
-.animate-spin-slow {
+.spin-slow {
   animation: spin-slow 8s linear infinite;
+}
+
+/* ===================== FEATURE ROW HOVER ===================== */
+.feature-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-bottom: 1.5px solid rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: background-color 0.2s ease, padding 0.2s ease;
+  border-radius: 4px;
+}
+
+.feature-row:hover {
+  background-color: #5B30F6;
+  padding: 20px 16px;
+}
+
+.feature-row:hover .feature-name {
+  color: #ffffff;
+}
+
+.feature-row:hover .feature-arrow {
+  color: #FFE17C;
+}
+
+.feature-row:hover .tag-pill {
+  border-color: rgba(255,255,255,0.5);
+  color: #ffffff;
+  background: rgba(255,255,255,0.15);
 }

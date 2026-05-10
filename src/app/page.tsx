@@ -1,11 +1,11 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { Marquee } from "@/components/Marquee";
 import { ProblemSolution } from "@/components/ProblemSolution";
 import { FeatureGrid } from "@/components/FeatureGrid";
 import { HowItWorks } from "@/components/HowItWorks";
-import { UseCases } from "@/components/UseCases";
-import { Testimonials } from "@/components/Testimonials";
+import { PetGallery } from "@/components/PetGallery";
+import { Roadmap } from "@/components/Roadmap";
+import { Community } from "@/components/Community";
 import { FinalCTA } from "@/components/FinalCTA";
 import { Footer } from "@/components/Footer";
 
@@ -14,12 +14,12 @@ export default function Home() {
     <main className="min-h-screen">
       <Navbar />
       <Hero />
-      <Marquee />
       <ProblemSolution />
       <FeatureGrid />
       <HowItWorks />
-      <UseCases />
-      <Testimonials />
+      <PetGallery />
+      <Roadmap />
+      <Community />
       <FinalCTA />
       <Footer />
     </main>

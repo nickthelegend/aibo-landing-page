@@ -2,7 +2,7 @@
 
 import React from "react";
 import { NeoButton } from "./NeoButton";
-import { Zap } from "lucide-react";
+import { Dog } from "lucide-react";
 
 export const Navbar = () => {
   return (
@@ -10,20 +10,25 @@ export const Navbar = () => {
       {/* Logo */}
       <div className="flex items-center gap-3 group cursor-pointer">
         <div className="w-10 h-10 bg-text-black flex items-center justify-center brutal-border group-hover:rotate-6 transition-transform">
-          <Zap size={24} className="text-primary fill-primary" />
+          <Dog size={24} className="text-primary fill-primary" />
         </div>
-        <span className="font-cabinet text-2xl font-extrabold uppercase">Aibo</span>
+        <span className="font-cabinet text-2xl font-extrabold uppercase">AIBO</span>
       </div>
 
       {/* Nav Links */}
       <div className="hidden md:flex items-center gap-8">
-        {["Product", "Features", "Pricing", "About"].map((link) => (
+        {[
+          { name: "Features", href: "#features" },
+          { name: "How It Works", href: "#how-it-works" },
+          { name: "Pet Shop", href: "#shop" },
+          { name: "Docs", href: "https://github.com" }
+        ].map((link) => (
           <a
-            key={link}
-            href={`#${link.toLowerCase()}`}
+            key={link.name}
+            href={link.href}
             className="font-satoshi font-bold hover:underline decoration-2 underline-offset-4"
           >
-            {link}
+            {link.name}
           </a>
         ))}
       </div>
@@ -31,7 +36,7 @@ export const Navbar = () => {
       {/* CTA */}
       <div className="flex items-center gap-4">
         <NeoButton variant="primary" size="sm">
-          Start Free Trial
+          Join Waitlist
         </NeoButton>
       </div>
     </nav>

@@ -1,26 +1,85 @@
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500,400&f[]=satoshi@500,700,400,900&display=swap');
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #ffe17c;
+  --charcoal: #171e19;
+  --sage: #b7c6c2;
+  --ui-white: #ffffff;
+  --text-black: #000000;
+  
+  --background: var(--ui-white);
+  --foreground: var(--text-black);
+  
+  --border-width: 2px;
+  --shadow-sm: 4px 4px 0px 0px #000000;
+  --shadow-lg: 8px 8px 0px 0px #000000;
+  --shadow-xl: 12px 12px 0px 0px #000000;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-charcoal: var(--charcoal);
+  --color-sage: var(--sage);
+  --color-ui-white: var(--ui-white);
+  --color-text-black: var(--text-black);
+  
+  --font-cabinet: "Cabinet Grotesk", sans-serif;
+  --font-satoshi: "Satoshi", sans-serif;
+  
+  --shadow-brutal: 4px 4px 0px 0px #000000;
+  --shadow-brutal-lg: 8px 8px 0px 0px #000000;
+  --shadow-brutal-xl: 12px 12px 0px 0px #000000;
+  
+  --radius-3xl: 1.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@utility text-stroke {
+  -webkit-text-stroke: 2px #000000;
+  color: transparent;
+}
+
+@utility dot-pattern {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-satoshi);
+    @apply antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-cabinet);
+    @apply tracking-tighter font-extrabold;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Neo-Brutalist Utility Classes */
+.brutal-border {
+  border: var(--border-width) solid #000000;
+}
+
+.brutal-shadow {
+  box-shadow: var(--shadow-sm);
+}
+
+.brutal-shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+.brutal-shadow-xl {
+  box-shadow: var(--shadow-xl);
+}
+
+.brutal-button-hover {
+  @apply transition-all duration-200 ease-[cubic-bezier(0.175,0.885,0.32,1.275)];
+}
+
+.brutal-button-hover:hover {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px 0px #000000;
 }

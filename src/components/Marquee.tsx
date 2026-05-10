@@ -1,33 +1,39 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 
-const BRANDS = [
-  "ACME CORP", "GLOBEX", "SOYLENT CORP", "INITECH", "UMBRELLA", "Hooli", "STARK IND", "WAYNE ENT"
-];
+interface MarqueeProps {
+  items: string[];
+  bgColor: string;
+  textColor: string;
+  direction: "left" | "right";
+  speed?: number;
+}
 
-export const Marquee = () => {
+const Marquee = ({ items, bgColor, textColor, direction, speed = 30 }: MarqueeProps) => {
+  const content = items.join(" ◆ ") + " ◆ ";
+
   return (
-    <section className="bg-charcoal py-8 border-b-2 border-text-black overflow-hidden relative">
-      <motion.div 
-        className="flex whitespace-nowrap gap-12 items-center"
-        animate={{ x: [0, -1000] }}
-        transition={{ 
-          duration: 20, 
-          repeat: Infinity, 
-          ease: "linear" 
+    <div 
+      className="marquee-container border-y-[2.5px] border-black py-4"
+      style={{ backgroundColor: bgColor }}
+    >
+      <div 
+        className="marquee-track flex items-center"
+        style={{ 
+          animationDirection: direction === "right" ? "reverse" : "normal",
+          animationDuration: `${speed}s`
         }}
       >
-        {[...BRANDS, ...BRANDS].map((brand, i) => (
-          <span 
-            key={i} 
-            className="font-cabinet text-4xl md:text-5xl text-sage opacity-50 font-extrabold uppercase tracking-widest"
-          >
-            {brand}
-          </span>
-        ))}
-      </motion.div>
-    </section>
+        <span 
+          className="text-2xl md:text-3xl font-['Cabinet_Grotesk'] font-bold uppercase"
+          style={{ color: textColor }}
+        >
+          {content.repeat(10)}
+        </span>
+      </div>
+    </div>
   );
 };
+
+export default Marquee;

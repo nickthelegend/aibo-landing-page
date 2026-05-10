@@ -1,85 +1,154 @@
-@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500,400&f[]=satoshi@500,700,400,900&display=swap');
-@import "tailwindcss";
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700&f[]=satoshi@500,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --primary: #ffe17c;
-  --charcoal: #171e19;
-  --sage: #b7c6c2;
-  --ui-white: #ffffff;
-  --text-black: #000000;
-  
-  --background: var(--ui-white);
-  --foreground: var(--text-black);
-  
-  --border-width: 2px;
-  --shadow-sm: 4px 4px 0px 0px #000000;
-  --shadow-lg: 8px 8px 0px 0px #000000;
-  --shadow-xl: 12px 12px 0px 0px #000000;
+  --primary: #FFE17C;
+  --black: #000000;
+  --white: #FFFFFF;
+  --purple: #5B30F6;
+  --pink: #FF6FD8;
+  --green: #1A9E3F;
+  --orange: #FF5C00;
+  --charcoal: #171E19;
+  --sage: #B7C6C2;
 }
 
-@theme inline {
-  --color-primary: var(--primary);
-  --color-charcoal: var(--charcoal);
-  --color-sage: var(--sage);
-  --color-ui-white: var(--ui-white);
-  --color-text-black: var(--text-black);
-  
-  --font-cabinet: "Cabinet Grotesk", sans-serif;
-  --font-satoshi: "Satoshi", sans-serif;
-  
-  --shadow-brutal: 4px 4px 0px 0px #000000;
-  --shadow-brutal-lg: 8px 8px 0px 0px #000000;
-  --shadow-brutal-xl: 12px 12px 0px 0px #000000;
-  
-  --radius-3xl: 1.5rem;
+body {
+  font-family: 'Satoshi', sans-serif;
+  background-color: var(--white);
+  color: var(--black);
+  overflow-x: hidden;
 }
 
-@utility text-stroke {
-  -webkit-text-stroke: 2px #000000;
-  color: transparent;
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
-@utility dot-pattern {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-@layer base {
-  body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-satoshi);
-    @apply antialiased;
-  }
-  
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-cabinet);
-    @apply tracking-tighter font-extrabold;
-  }
-}
-
-/* Neo-Brutalist Utility Classes */
+/* Brutal Utilities */
 .brutal-border {
-  border: var(--border-width) solid #000000;
+  border: 2.5px solid #000;
 }
 
 .brutal-shadow {
-  box-shadow: var(--shadow-sm);
+  box-shadow: 4px 4px 0px #000;
 }
 
 .brutal-shadow-lg {
-  box-shadow: var(--shadow-lg);
+  box-shadow: 6px 6px 0px #000;
 }
 
 .brutal-shadow-xl {
-  box-shadow: var(--shadow-xl);
+  box-shadow: 10px 10px 0px #000;
 }
 
-.brutal-button-hover {
-  @apply transition-all duration-200 ease-[cubic-bezier(0.175,0.885,0.32,1.275)];
+.brutal-shadow-yellow {
+  box-shadow: 6px 6px 0px #FFE17C;
 }
 
-.brutal-button-hover:hover {
-  transform: translate(4px, 4px);
-  box-shadow: 0px 0px 0px 0px #000000;
+.brutal-shadow-white {
+  box-shadow: 6px 6px 0px #FFFFFF;
+}
+
+/* Background Patterns */
+.grid-bg {
+  background-image: linear-gradient(rgba(0,0,0,0.07) 1px, transparent 1px), 
+                    linear-gradient(90deg, rgba(0,0,0,0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.grid-bg-colored {
+  background-image: linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), 
+                    linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.diagonal-bg {
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.05) 10px, rgba(255,255,255,0.05) 20px);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary);
+  border: 2.5px solid var(--black);
+  box-shadow: 4px 4px 0px var(--black);
+  text-transform: uppercase;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.5rem 1.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--black);
+}
+
+.btn-secondary {
+  background-color: var(--white);
+  border: 2.5px solid var(--black);
+  box-shadow: 4px 4px 0px var(--black);
+  text-transform: uppercase;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.5rem 1.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--black);
+}
+
+.section-label {
+  display: inline-block;
+  background-color: var(--primary);
+  color: var(--black);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 1.5px solid var(--black);
+}
+
+/* Marquee */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.marquee-track {
+  display: inline-block;
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.rotate-neg {
+  transform: rotate(-8deg);
+}
+
+.rotate-pos {
+  transform: rotate(8deg);
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
 }
